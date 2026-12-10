@@ -1,0 +1,21 @@
+# Local Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local firmware build products
+.pio/
+build/
+
+# Local secrets and environment settings
+.env
+.env.*
+!.env.example
+
+# Local editor and operating system files
+*.swp
+*~
+*.code-workspace
+.DS_Store
