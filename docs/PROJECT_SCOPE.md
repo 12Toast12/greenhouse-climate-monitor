@@ -2,7 +2,7 @@
 
 ## Objective
 
-Detect unusual combinations of air temperature and relative humidity for one defined greenhouse climate profile. The profile will be agreed before selecting training data and evaluation scenarios.
+Detect unusual combinations of air temperature and relative humidity for established tomato plants in an unheated greenhouse during summer. The detailed operating ranges will be specified before selecting training data and evaluation scenarios.
 
 ## Proposed prototype
 
@@ -11,6 +11,7 @@ Detect unusual combinations of air temperature and relative humidity for one def
 | Device | ESP32 |
 | Environment | Wokwi simulation |
 | Sensor | DHT22 |
+| Sensing | Poll every 2000 ms; report invalid readings separately |
 | Inputs | Air temperature and relative humidity |
 | Model output | Normal or anomalous |
 | Feedback | Serial output and a simple status indicator |
@@ -27,7 +28,7 @@ Detect unusual combinations of air temperature and relative humidity for one def
 
 ## Open decisions
 
-- Which plants or greenhouse operating conditions should the profile represent?
+- Which temperature and humidity ranges define this summer profile, and how should normal variation and anomalies be labelled?
 - Are any measured data available, or will the prototype use explicitly synthetic scenarios?
 - Which model and inference implementation fit the available tools?
 - What sampling rate and preprocessing are justified?
