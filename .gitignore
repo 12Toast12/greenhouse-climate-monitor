@@ -9,6 +9,9 @@ __pycache__/
 .pio/
 build/
 
+# Original research downloads; the prepared reference table is versioned
+data/raw/
+
 # Local secrets and environment settings
 .env
 .env.*

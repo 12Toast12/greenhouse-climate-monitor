@@ -12,9 +12,19 @@ A simulation-based prototype for detecting unusual temperature and relative humi
 
 ## Current status
 
-The application profile has been selected. The initial sensor program in firmware/ has been compiled and checked in Wokwi. The dataset, trained model, and model evaluation are not implemented yet.
+The initial sensor program in firmware/ has been compiled and checked in Wokwi. The research reference table and its preparation script are ready. Model training, synthetic perturbations, quantization and model evaluation are the next milestones.
 
-The detailed operating ranges and data source still need to be specified. Example data generated for simulation will be identified as synthetic.
+The research data source and chronological evaluation split are documented in [the data plan](docs/DATA_PLAN.md). Climate perturbations for evaluation will be identified as synthetic.
+
+## Reference data
+
+We use temperature and relative humidity from the Reference compartment of the [Autonomous Greenhouse Challenge, edition 2, version 2](https://data.4tu.nl/articles/_/12764777/2), published under CC0. The prepared [reference table](data/reference_climate.csv) contains 16,992 rows from April and May 2020.
+
+To reproduce the table, download the source archive from that page and run:
+
+    python3 training/prepare_data.py --archive /path/to/AutonomousGreenhouseChallenge_edition2.7z
+
+Python 3 and 7z are required for preparation. The script checks source hashes and preserves complete days in separate training, validation and test blocks. The data plan records the date boundaries, source units and limits of transferring this professional-greenhouse reference to an unheated family greenhouse.
 
 ## Run the sensor prototype
 
