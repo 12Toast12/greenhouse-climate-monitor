@@ -12,7 +12,7 @@ A simulation-based prototype for detecting unusual temperature and relative humi
 
 ## Current status
 
-Desktop model training and validation are reproducible. The model firmware runs on the simulated ESP32 with sleep disabled: three input cases produce the expected scores and statuses, a disconnected data wire produces sensor_error, and valid readings resume after reconnecting and restarting. The startup model self-test passes and the observed readings are 2000 ms apart. An earlier run with timer light sleep returned only sensor errors; the cause remains unresolved. Duty cycling, quantization and the final held-out comparison remain open.
+Desktop model training and validation are reproducible. The model firmware runs on the simulated ESP32 with timer light sleep between readings. Three input cases produce the expected scores and statuses; a disconnected data wire produces sensor_error, and valid readings resume after reconnecting and restarting. The tested configuration uses GPIO21, restores the input pull-up after waking and waits actively for 5000 microseconds before the next sensor transaction. Captured reading intervals are 2004–2007 ms. Quantization, resource measurements and the final held-out comparison remain open.
 
 The research data source and chronological split are documented in [the data plan](docs/DATA_PLAN.md). [The model plan](docs/MODEL_PLAN.md) defines the synthetic cases and label meaning. These labels do not establish plant health or safe growing conditions.
 
@@ -68,12 +68,12 @@ To recreate it from the repository files:
 3. Replace diagram.json with [firmware/diagram.json](firmware/diagram.json).
 4. Click the small downward arrow immediately to the right of Library Manager in the file-tab row. Choose Upload file(s) at the bottom of that menu and add [firmware/model.h](firmware/model.h). Wokwi rejects uploads with an existing filename; replace the contents of existing files in the editor instead.
 5. In Library Manager, add DHT sensor library for ESPx. In the generated libraries.txt, use the contents of [firmware/libraries.txt](firmware/libraries.txt) to select version 1.19.
-6. Start the simulation. The Serial Monitor uses 115200 baud. Check for model_self_test,passed and repeated CSV rows. The current diagnostic version prints power_mode,scheduler_delay_diagnostic.
+6. Start the simulation. The Serial Monitor uses 115200 baud. Check for model_self_test,passed, power_mode,timer_light_sleep and repeated CSV rows.
 7. Click the DHT22 and change its temperature and humidity. Use the manual checks below.
 
-All four firmware files belong together in the root of the Wokwi project. The existing saved sensor project already has the correct diagram and library; only sketch.ino and model.h need updating there.
+All four firmware files belong together in the root of the Wokwi project. When updating an earlier version, replace sketch.ino and diagram.json together: both must select GPIO21. The model header and pinned library must also be present.
 
-The DHT22 is connected to 3V3, GND and GPIO15. Reading starts are separated by at least 2000 ms, matching the library's minimum sensor interval. Failed readings produce empty values with sensor_error and unavailable, with no inference. The status ok confirms a successful sensor reading. The model score and climate_status are separate fields.
+The DHT22 is connected to 3V3, GND and GPIO21. Reading starts are separated by at least 2000 ms, matching the library's minimum sensor interval. The short active wait after waking adds a few milliseconds. Failed readings produce empty values with sensor_error and unavailable, with no inference. The status ok confirms a successful sensor reading. The model score and climate_status are separate fields.
 
 The original 24 degrees Celsius and 65 percent humidity remain simulator test settings. This model flags that combination as unusual; the settings were never a certified healthy reference. Scores at or above 0.5 produce unusual; smaller scores produce reference_like. These names refer to the synthetic training task.
 
@@ -95,36 +95,46 @@ temperature to "35" for the second. These attributes set the initial sensor valu
 and model unchanged. If using the live sliders instead, retain their actual values
 in the CSV and compare the model at those values rather than at rounded targets.
 
-All three input cases were observed in the user's Wokwi diagnostic runs on
-2026-12-13: nine complete readings for 24/65, four for 20/80 and four for 35/80,
-with the expected scores and statuses, passing model self-tests and 2000 ms
-spacing. A subsequent user test with the data wire disconnected returned
-sensor_error with empty values and score, unavailable climate status and TIMEOUT
-driver details. On 2026-12-14, after the connection was restored, a fresh startup
-log contained four valid 35/80 readings at 2000 ms intervals, each with score
-1.000000 and unusual status. This verifies recovery after restarting; recovery
-from reconnecting a wire during the same execution was not tested.
+The earlier GPIO15 diagnostic runs with sleep disabled passed the three input
+cases and the disconnected-wire/restart checks. On 2026-12-14 the GPIO21 version
+with light sleep enabled passed these captured checks:
+
+| Check | Captured result |
+| --- | --- |
+| 35 degrees Celsius / 80 percent RH | 24 valid rows, score 1.000000, unusual |
+| 20 degrees Celsius / 80 percent RH | 11 valid rows, score 0.097036, reference_like |
+| 24 degrees Celsius / 65 percent RH | 18 valid rows, score 0.857210, unusual |
+| Data wire disconnected | 31 sensor_error rows with empty values and score, unavailable status and TIMEOUT details |
+| Wire restored and simulation restarted | 16 valid 24/65 rows with score 0.857210 and unusual status |
+
+After saving and reopening the project on 2026-12-15, another 49 consecutive
+24/65 readings matched the expected result without sensor or sleep errors.
+
+Every run passed the startup model self-test. No sleep_error lines occurred in
+the captured excerpts. The settings and interval ranges are recorded in
+[results/wokwi_checks.json](results/wokwi_checks.json). These are simulator checks
+of the pipeline, not the held-out classifier evaluation. Reconnecting during the
+same execution was not tested.
 
 To reproduce the fault check, stop the simulation, disconnect the data wire and
-restart. Check for sensor_error with an empty score. Stop again, restore the wire
-and restart; valid readings should resume. The observations above use
-USE_LIGHT_SLEEP=false and do not verify the sleep-enabled sensor pipeline.
+restart. Check for sensor_error with an empty score. Stop again, restore the
+dht:SDA to esp:21 connection and restart; valid readings should resume.
 
-The sketch has a USE_LIGHT_SLEEP switch. It is currently false for a temporary
-sensor-isolation run, so readings use scheduler delay at the same minimum interval.
+The sketch has a USE_LIGHT_SLEEP switch. It is true in the tested version.
+Setting it to false provides a scheduler-delay control at the same minimum interval.
 Failed reads also print a sensor_detail comment with the DHT driver status and
 whether the values are valid. These comments are separate from the six CSV fields.
 
 When USE_LIGHT_SLEEP is true, the firmware configures timer wakeup and calls
 esp_light_sleep_start between readings. A failed sleep request or unexpected
 wakeup prints sleep_error and uses scheduler delay to preserve the interval. The
-first user run produced repeated sensor errors with this mode enabled, despite a
-passing model self-test. With sleep disabled, the follow-up run returned valid
-measurements and expected scores. The underlying cause of the failed run has not
-been identified; these observations do not establish a hardware, library or
-simulator defect.
-Duty cycling remains unfinished until the sensor pipeline works with the intended
-mode. The DHT22 remains powered;
+initial GPIO15 version produced repeated errors after its first light sleep.
+Changing only the pin or adding delay(10) did not make readings reliable. The
+tested configuration uses GPIO21 and calls pinMode(DHT_PIN, INPUT_PULLUP) followed by
+delayMicroseconds(5000) after waking. The initial two-second settling period uses
+ordinary delay, so the first sensor reading occurs before any light sleep.
+This establishes a working configuration in the tested simulator; the precise
+cause of the earlier failure is not established. The DHT22 remains powered;
 Wi-Fi and Bluetooth are not initialized. No battery-life or energy-saving
 percentage is inferred from this code or simulation.
 

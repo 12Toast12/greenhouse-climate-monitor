@@ -4,10 +4,9 @@
 #include <math.h>
 #include "model.h"
 
-constexpr uint8_t DHT_PIN = 15;
+constexpr uint8_t DHT_PIN = 21;
 constexpr unsigned long SAMPLE_INTERVAL_MS = 2000;
-// Temporary sensor-isolation run; re-enable after comparing target behaviour.
-constexpr bool USE_LIGHT_SLEEP = false;
+constexpr bool USE_LIGHT_SLEEP = true;
 
 DHTesp sensor;
 bool modelReady = false;
@@ -24,7 +23,12 @@ void sleepUntilNextSample(unsigned long cycleStartMs) {
       continue;
     }
     esp_err_t result = esp_sleep_enable_timer_wakeup(static_cast<uint64_t>(remaining) * 1000ULL);
-    if (result == ESP_OK) result = esp_light_sleep_start();
+    if (result == ESP_OK) {
+      result = esp_light_sleep_start();
+      // Re-arm the DHT input and allow a short idle period after wakeup.
+      pinMode(DHT_PIN, INPUT_PULLUP);
+      delayMicroseconds(5000);
+    }
     if (result != ESP_OK || esp_sleep_get_wakeup_cause() != ESP_SLEEP_WAKEUP_TIMER) {
       Serial.printf("# sleep_error,%d\n", static_cast<int>(result));
       delay(remaining);  // Keep the sensor interval even if sleep is unavailable.
@@ -40,7 +44,7 @@ void setup() {
   Serial.printf("# model_numeric_parameter_bytes,%u\n", greenhouse::PARAMETER_BYTES);
   Serial.printf("# power_mode,%s\n", USE_LIGHT_SLEEP ? "timer_light_sleep" : "scheduler_delay_diagnostic");
   Serial.println("time_ms,temperature_c,relative_humidity_pct,sensor_status,change_score,climate_status");
-  sleepUntilNextSample(millis());  // Initial sensor settling time.
+  delay(SAMPLE_INTERVAL_MS);  // First reading before entering light sleep.
 }
 
 void loop() {

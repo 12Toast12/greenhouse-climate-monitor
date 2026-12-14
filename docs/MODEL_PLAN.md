@@ -82,17 +82,20 @@ compares all 10,368 validation cases and 525 additional sensor-domain grid point
 with Python, including invalid-input handling. These checks do not substitute for
 compilation and execution on the ESP32.
 
-The sensor sketch calls this forward pass on valid measurements and supports
-timer-based light sleep between readings. The first Wokwi run passes its startup
-model self-test but reports only sensor errors. The follow-up with sleep disabled
-returns valid 24 degrees Celsius / 65 percent RH readings and the expected score
-0.857210. The cause of the failed run is not determined. The 20/80 and 35/80 sensor
-input cases also match their expected scores and classifications with sleep
-disabled. Disconnecting the data wire produces TIMEOUT errors without model
-inference. After the connection was restored, a fresh startup on 2026-12-14
-returned four valid 35/80 readings with score 1.000000, unusual status and 2000 ms
-spacing. Recovery within the same execution was not tested. The intended power
-mode remains to be verified before one quantized version is added. Both
+The sensor sketch calls this forward pass on valid measurements and uses timer
+light sleep between readings. Initial GPIO15 runs lost reliable DHT communication
+after sleep. Tests established a working GPIO21 configuration with the input
+pull-up restored and a 5000-microsecond active wait after waking. The initial
+settling period is a plain two-second delay. The exact mechanism of the earlier
+failure is not established; no hardware/library/simulator defect is assumed.
+
+The 24/65, 20/80 and 35/80 cases match their expected scores and classifications
+with light sleep enabled. A disconnected data wire produces TIMEOUT errors
+without model inference; valid readings resume after reconnecting and restarting.
+Captured starts are 2004–2007 ms apart, including the saved-version check on
+2026-12-15. Settings, row counts and scope are in
+[wokwi_checks.json](../results/wokwi_checks.json). Reconnecting within the same
+execution was not tested. One quantized version is still to be added. Both
 models will use identical final test inputs and a documented measurement procedure.
 The test block and seed 44 remain reserved until those versions and evaluation
 choices are frozen. No device inference time or energy result is claimed yet.

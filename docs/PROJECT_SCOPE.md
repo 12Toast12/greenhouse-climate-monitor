@@ -10,9 +10,9 @@ Detect unusual combinations of air temperature and relative humidity, motivated 
 | --- | --- |
 | Device | ESP32 |
 | Environment | Wokwi simulation |
-| Sensor | DHT22 |
-| Sensing | Poll every 2000 ms; report invalid readings separately |
-| Power | Timer light sleep implemented but temporarily disabled for sensor diagnosis; duty cycling still open |
+| Sensor | DHT22, data connected to GPIO21 |
+| Sensing | At least 2000 ms between reading starts; report invalid readings separately |
+| Power | Timer light sleep; restore the input pull-up and wait actively for 5000 microseconds after waking |
 | Inputs | Air temperature and relative humidity |
 | Model output | Reference-like or synthetic-change-like, with a score |
 | Feedback | Serial output and a simple status indicator |
@@ -39,16 +39,15 @@ the intended unheated home application requires local validation. See
 
 The desktop training pipeline and threshold baseline are defined in
 [the model plan](MODEL_PLAN.md). The generated C++ forward pass passes host parity
-checks. Its Wokwi startup self-test passes. With sleep disabled, the 24 degrees
-Celsius / 65 percent RH sensor input produces the expected model score and status.
-The 20/80 and 35/80 input cases also match their expected scores and statuses.
+checks. Its Wokwi startup self-test passes. The 24/65, 20/80 and 35/80 input cases
+match their expected model scores and statuses with timer light sleep enabled.
 The disconnected-data error path and recovery after restoring the connection and
-restarting are verified with sleep disabled. The sleep-enabled path remains open.
+restarting also pass. See [the recorded checks](../results/wokwi_checks.json).
 Validation is used for calibration; the final test block has not been evaluated.
 
 ## Open decisions
 
-- Resolve and verify duty cycling, then implement quantization.
+- Implement quantization and measure predictive quality, inference time and memory for both versions.
 - Freeze the comparison procedure before evaluating the held-out test block.
 - Check the sampling interval and warning behaviour with local data before any home deployment.
 

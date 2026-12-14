@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-14",
+  "environment": "Wokwi ESP32 DevKitC V4 and DHT22; DHT sensor library for ESPx@1.19",
+  "project_url": "https://wokwi.com/projects/483187894007835649",
+  "settings": {
+    "dht_pin": 21,
+    "minimum_sample_interval_ms": 2000,
+    "use_light_sleep": true,
+    "initial_wait_ms": 2000,
+    "after_wake_input_mode": "INPUT_PULLUP",
+    "after_wake_active_wait_us": 5000
+  },
+  "cases": {
+    "heat": {
+      "input": [
+        35,
+        80
+      ],
+      "model_self_test_passed": true,
+      "power_mode": "timer_light_sleep",
+      "rows": 24,
+      "valid_rows": 24,
+      "sensor_error_rows": 0,
+      "sleep_error_lines": 0,
+      "expected_score": 1,
+      "expected_status": "unusual",
+      "all_rows_match_expected": true,
+      "interval_ms": {
+        "min": 2005,
+        "max": 2007
+      }
+    },
+    "reference_like": {
+      "input": [
+        20,
+        80
+      ],
+      "model_self_test_passed": true,
+      "power_mode": "timer_light_sleep",
+      "rows": 11,
+      "valid_rows": 11,
+      "sensor_error_rows": 0,
+      "sleep_error_lines": 0,
+      "expected_score": 0.097036,
+      "expected_status": "reference_like",
+      "all_rows_match_expected": true,
+      "interval_ms": {
+        "min": 2006,
+        "max": 2007
+      }
+    },
+    "original_input": {
+      "input": [
+        24,
+        65
+      ],
+      "model_self_test_passed": true,
+      "power_mode": "timer_light_sleep",
+      "rows": 18,
+      "valid_rows": 18,
+      "sensor_error_rows": 0,
+      "sleep_error_lines": 0,
+      "expected_score": 0.85721,
+      "expected_status": "unusual",
+      "all_rows_match_expected": true,
+      "interval_ms": {
+        "min": 2006,
+        "max": 2007
+      }
+    },
+    "data_wire_disconnected": {
+      "input": null,
+      "model_self_test_passed": true,
+      "power_mode": "timer_light_sleep",
+      "rows": 31,
+      "valid_rows": 0,
+      "sensor_error_rows": 31,
+      "sleep_error_lines": 0,
+      "expected_score": null,
+      "expected_status": "unavailable",
+      "all_rows_match_expected": true,
+      "interval_ms": {
+        "min": 2005,
+        "max": 2007
+      }
+    },
+    "restart_recovery": {
+      "input": [
+        24,
+        65
+      ],
+      "model_self_test_passed": true,
+      "power_mode": "timer_light_sleep",
+      "rows": 16,
+      "valid_rows": 16,
+      "sensor_error_rows": 0,
+      "sleep_error_lines": 0,
+      "expected_score": 0.85721,
+      "expected_status": "unusual",
+      "all_rows_match_expected": true,
+      "interval_ms": {
+        "min": 2005,
+        "max": 2007
+      }
+    },
+    "saved_reload": {
+      "date": "2026-12-15",
+      "input": [
+        24,
+        65
+      ],
+      "model_self_test_passed": true,
+      "power_mode": "timer_light_sleep",
+      "rows": 49,
+      "valid_rows": 49,
+      "sensor_error_rows": 0,
+      "sleep_error_lines": 0,
+      "expected_score": 0.85721,
+      "expected_status": "unusual",
+      "all_rows_match_expected": true,
+      "interval_ms": {
+        "min": 2004,
+        "max": 2007
+      }
+    }
+  },
+  "scope": "Consecutive readings captured for each interactive simulator scenario; intervals can vary between runs. Restart recovery only; no hot-plug claim.",
+  "inference_latency_measured": false,
+  "total_ram_measured": false,
+  "physical_energy_measured": false,
+  "final_test_evaluated": false
+}

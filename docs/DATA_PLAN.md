@@ -89,7 +89,8 @@ for scaling, calibration and export details.
 
 ## Relationship to the simulator
 
-The current Wokwi sensor demo samples every two seconds for interactive testing.
-The research records have a five-minute interval. Our first model will evaluate
-individual temperature-humidity pairs; the research data will retain their original
-cadence. We will not describe these data as two-second measurements.
+The Wokwi sensor demo starts readings at least two seconds apart for interactive
+testing; its light-sleep wakeup handling adds a few milliseconds. The research
+records have a five-minute interval. The model evaluates individual
+temperature-humidity pairs; the research data retain their original cadence.
+We do not describe these data as two-second measurements.
