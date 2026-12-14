@@ -54,26 +54,38 @@ These boundaries are chosen before model fitting. Scaling and model fitting use
 training data. Validation supports model choices and thresholds. The test block
 is reserved for the final comparison.
 
-## Planned test scenarios
+## Synthetic scenarios
 
-The next modelling step will add explicitly synthetic perturbations to separate
-copies of reference data:
+The training pipeline adds explicitly synthetic perturbations to separate copies
+of reference data, using the fixed rules in training/model_config.json:
 
 - Unchanged reference inputs, to measure how often a model flags reference operation.
-- Raised temperature, to test response to a heat excursion.
-- Changed humidity, to test response to a humidity excursion.
-- Changed temperature-humidity combinations, including moderate changes, to examine
-  joint behaviour.
+- Heat: add a uniformly sampled 6 to 12 degrees Celsius; humidity stays unchanged.
+- Dry: subtract 15 to 30 percentage points of relative humidity, clipping at zero.
+- Humid: add 65 to 95 percent of the remaining headroom to 100 percent RH;
+  temperature stays unchanged.
 
-Injection magnitudes, seeds and labelling rules must be documented before the final
-comparison. These are labelled simulated changes; they are not observed equipment
+Magnitudes and seeds were specified before the first fit. Training uses seed 42,
+validation seed 43; seed 44 is reserved for the final test. These are labelled
+simulated changes; they are not observed equipment
 failures, plant diagnoses or proof of unsafe cultivation. All versions of one source
 day remain in its original split. We do not shuffle adjacent readings across splits.
+
+The first training set contains one unchanged row and one randomly chosen modified
+copy per source row: 23,040 examples, balanced between the two labels. Validation
+contains unchanged rows and all three modifications: 10,368 examples. Its anomaly
+share of 75 percent is an artificial evaluation mixture, not a real-world frequency.
+We report balanced accuracy, reference false alarms and recall for each case as
+well as overall accuracy. The three case types keep this first experiment small;
+they do not cover all possible greenhouse disturbances.
 
 The threshold reference, original model and quantized model will use identical test
 cases. Anomaly labels must not simply be copied from the comparison rule. We will
 report false alarms and missed injected cases, including overlap or ambiguous cases,
 and record accuracy, inference time and model memory before and after quantization.
+The current script evaluates validation only. The test block stays reserved for
+the final original-versus-optimized comparison. See [the model plan](MODEL_PLAN.md)
+for scaling, calibration and export details.
 
 ## Relationship to the simulator
 

@@ -2,7 +2,7 @@
 
 ## Objective
 
-Detect unusual combinations of air temperature and relative humidity for established tomato plants in an unheated greenhouse during summer. The detailed operating ranges will be specified before selecting training data and evaluation scenarios.
+Detect unusual combinations of air temperature and relative humidity, motivated by established tomato plants in an unheated greenhouse during summer. The first experiment learns unchanged professional-greenhouse reference conditions versus explicitly synthetic changes. It does not define universal safe cultivation ranges.
 
 ## Proposed prototype
 
@@ -12,12 +12,13 @@ Detect unusual combinations of air temperature and relative humidity for establi
 | Environment | Wokwi simulation |
 | Sensor | DHT22 |
 | Sensing | Poll every 2000 ms; report invalid readings separately |
-| Power | Implement and verify duty cycling between readings; document simulator limits |
+| Power | Timer light sleep implemented but temporarily disabled for sensor diagnosis; duty cycling still open |
 | Inputs | Air temperature and relative humidity |
-| Model output | Normal or anomalous |
+| Model output | Reference-like or synthetic-change-like, with a score |
 | Feedback | Serial output and a simple status indicator |
 | Reference method | A documented threshold-based rule |
-| Model optimization | One quantization approach, selected after checking the tools |
+| Model | Small 2 → 16 → 8 → 1 neural network; float32 export |
+| Model optimization | Quantization, to be implemented and compared with float32 |
 
 ## Evaluation
 
@@ -36,12 +37,20 @@ The model will first be evaluated on deviations from this external reference;
 the intended unheated home application requires local validation. See
 [the data plan](DATA_PLAN.md) for provenance, preparation and planned perturbations.
 
+The desktop training pipeline and threshold baseline are defined in
+[the model plan](MODEL_PLAN.md). The generated C++ forward pass passes host parity
+checks. Its Wokwi startup self-test passes. With sleep disabled, the 24 degrees
+Celsius / 65 percent RH sensor input produces the expected model score and status.
+The 20/80 and 35/80 input cases also match their expected scores and statuses.
+The disconnected-data error path and recovery after restoring the connection and
+restarting are verified with sleep disabled. The sleep-enabled path remains open.
+Validation is used for calibration; the final test block has not been evaluated.
+
 ## Open decisions
 
-- Which temperature and humidity ranges define this summer profile, and how should normal variation and anomalies be labelled?
-- Which perturbation magnitudes and anomaly labels will be used alongside the measured reference data?
-- Which model and inference implementation fit the available tools?
-- What sampling rate and preprocessing are justified?
+- Resolve and verify duty cycling, then implement quantization.
+- Freeze the comparison procedure before evaluating the held-out test block.
+- Check the sampling interval and warning behaviour with local data before any home deployment.
 
 ## Intended deployment
 

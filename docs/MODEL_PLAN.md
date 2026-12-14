@@ -1,0 +1,114 @@
+# First model and validation procedure
+
+## Task and labels
+
+The home-greenhouse use case motivates this prototype. Our available data come
+from an external, professionally controlled tomato greenhouse. The source has no
+health or anomaly labels. We therefore define a supervised surrogate task:
+
+- 0: an unchanged recorded temperature/humidity pair.
+- 1: a recorded pair with a known synthetic heat, dry or humid modification.
+
+The exact changes, random seeds and model settings are in
+[model_config.json](../training/model_config.json). They were specified before
+fitting. A change can overlap other reference measurements; identical or similar
+inputs can therefore have different labels. Some errors are expected. The output
+describes this synthetic task, not plant disease, damage or guaranteed safety.
+
+## Data and scaling
+
+The chronological split is fixed in [the data plan](DATA_PLAN.md). Every variant
+of a source row stays in its source split. We do not randomly distribute nearby
+five-minute readings across training and evaluation. The model receives only
+temperature in degrees Celsius and relative humidity in percent, without a time
+window or timestamp feature.
+
+Training uses 11,520 reference rows plus one randomly chosen synthetic variant per
+row, giving equal reference and changed classes. Validation uses its 2,592 rows
+and all three modifications, giving 10,368 examples. Validation classes are not
+balanced; their frequency is a designed evaluation mixture.
+
+StandardScaler is fitted to unchanged training reference only. The same training
+mean and population standard deviation are used for all subsequent inputs.
+Validation and test values do not influence scaling or learned weights.
+
+## Network and fit
+
+The scikit-learn MLPClassifier uses two inputs, ReLU hidden layers with 16 and 8
+neurons, and one sigmoid output. It has 193 learned weights and biases. This small
+network can model a joint temperature/humidity boundary while remaining simple
+enough to implement as dense layers in C++ on an ESP32.
+
+The fit uses L-BFGS, L2 regularization alpha 0.01 and seed 42. A first run reached
+the 1,000-iteration cap; the cap was increased to 3,000, with the architecture,
+perturbations and data split unchanged. Fit iterations, loss and any convergence
+warnings are saved with the results. No test cases were used for this adjustment.
+
+## Calibration and comparison rule
+
+We compare with a rectangle around the training reference. Its temperature and
+humidity limits are training quantiles. A point outside either range is flagged.
+Candidate symmetric tail fractions are 0, 0.005, 0.01, 0.02 and 0.05. These are
+statistical reference limits, not agronomic safety recommendations.
+
+Validation selects a sigmoid score threshold from 0.10 to 0.90 in steps of 0.05,
+and the baseline tail fraction. Both use balanced accuracy: the mean of reference
+specificity and synthetic-case recall. Ties prefer fewer reference false alarms;
+remaining network ties prefer a threshold closer to 0.5. Remaining baseline ties
+use the first listed candidate. Candidate results are retained.
+
+We also report ordinary accuracy, the confusion counts, reference false-alarm rate
+and recall separately for heat, dry and humid cases. The synthetic mixture must
+not be presented as a measured rate of real greenhouse incidents. Consecutive
+records are correlated; thousands of rows do not mean thousands of independent
+experiments. Selection uses validation, so these metrics are provisional.
+
+## Export and later device work
+
+[model_float.json](../models/model_float.json) contains the scaler, float32
+weights and biases, layer activations and threshold. Weights are stored as
+weights[input_index][output_index]. The exporter compares float32 forward-pass
+scores with scikit-learn on validation, accepting a maximum absolute difference
+of 0.00005 and recording any threshold decision disagreements.
+
+The 193 float32 parameters occupy 772 numeric bytes. Four scaler values and one
+threshold add 20 bytes. These counts exclude the JSON text, firmware, temporary
+arrays, stack and heap; they are not measured total ESP32 memory.
+
+training/export_firmware.py now generates firmware/model.h with the same forward
+pass, scaler and threshold. The header includes three fixed demonstration pairs
+and their expected Python scores for a startup self-test. A Linux C++ host check
+compares all 10,368 validation cases and 525 additional sensor-domain grid points
+with Python, including invalid-input handling. These checks do not substitute for
+compilation and execution on the ESP32.
+
+The sensor sketch calls this forward pass on valid measurements and supports
+timer-based light sleep between readings. The first Wokwi run passes its startup
+model self-test but reports only sensor errors. The follow-up with sleep disabled
+returns valid 24 degrees Celsius / 65 percent RH readings and the expected score
+0.857210. The cause of the failed run is not determined. The 20/80 and 35/80 sensor
+input cases also match their expected scores and classifications with sleep
+disabled. Disconnecting the data wire produces TIMEOUT errors without model
+inference. After the connection was restored, a fresh startup on 2026-12-14
+returned four valid 35/80 readings with score 1.000000, unusual status and 2000 ms
+spacing. Recovery within the same execution was not tested. The intended power
+mode remains to be verified before one quantized version is added. Both
+models will use identical final test inputs and a documented measurement procedure.
+The test block and seed 44 remain reserved until those versions and evaluation
+choices are frozen. No device inference time or energy result is claimed yet.
+
+## Reproducibility
+
+Run the commands in [README.md](../README.md). The reference table hash is checked
+before fitting. Results include hashes of the data, configuration, training script
+and requirements, plus environment versions. Random seeds and one numerical
+thread make reruns reproducible on the tested environment; other platforms can
+introduce small floating-point differences.
+
+Training is performed on a computer. Only the exported forward pass runs on
+the ESP32; scikit-learn and Python are not device dependencies.
+
+## Technical reference
+
+[scikit-learn MLPClassifier API](https://scikit-learn.org/stable/modules/generated/sklearn.neural_network.MLPClassifier.html)
+documents the optimizer, activations and learned coefficient arrays used here.
