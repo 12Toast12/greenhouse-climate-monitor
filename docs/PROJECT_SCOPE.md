@@ -18,7 +18,7 @@ Detect unusual combinations of air temperature and relative humidity, motivated 
 | Feedback | Serial output and a simple status indicator |
 | Reference method | A documented threshold-based rule |
 | Model | Small 2 → 16 → 8 → 1 neural network; float32 export |
-| Model optimization | Quantization, to be implemented and compared with float32 |
+| Model optimization | Symmetric per-layer INT8 weights with float32 biases/activations; conversion, validation comparison, C++ checks and Wokwi pipeline verified |
 
 ## Evaluation
 
@@ -45,9 +45,16 @@ The disconnected-data error path and recovery after restoring the connection and
 restarting also pass. See [the recorded checks](../results/wokwi_checks.json).
 Validation is used for calibration; the final test block has not been evaluated.
 
+The quantized version has also passed the Wokwi climate-input, sensor-failure and
+restart-recovery checks. The original float model remains selectable in the same
+sketch. See [quantized checks](../results/wokwi_quantized_checks.json). Numeric
+model constants decrease from 792 to 300 bytes; validation balanced accuracy is
+87.0435% versus 87.1785%. This is a provisional quality comparison and a model-data
+size count, rather than a full ESP32 memory or timing result.
+
 ## Open decisions
 
-- Implement quantization and measure predictive quality, inference time and memory for both versions.
+- Measure predictive quality, inference time and memory with the same procedure for both versions.
 - Freeze the comparison procedure before evaluating the held-out test block.
 - Check the sampling interval and warning behaviour with local data before any home deployment.
 

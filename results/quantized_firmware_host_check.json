@@ -1,0 +1,19 @@
+{
+  "target": "Linux host C++; not an ESP32 execution or resource measurement",
+  "validation_rows": 10368,
+  "additional_sensor_grid_rows": 525,
+  "max_absolute_score_difference": 1.4900796814210082e-06,
+  "decision_disagreements": 0,
+  "numeric_parameter_bytes": 268,
+  "numeric_model_constant_bytes": 300,
+  "startup_self_test": "passed",
+  "invalid_input_checks": "passed",
+  "test_evaluated": false,
+  "compiler": "g++ (GCC) 16.2.1 20260819 (Red Hat 16.2.1-2)",
+  "sha256": {
+    "models/model_int8.json": "c4136db8cce700c0eeed3768d9fa85f3776402823db34afc7dca9d9097e1d8e4",
+    "firmware/model_int8.h": "1994237e5759ee1087e415ec1d2ff1c2ec34233c2e4994b565bb6c029e9cd04a",
+    "training/check_quantized_firmware.py": "20b8d510c6e0202b1880cddd58f74327d3c08903f5acb51bfd694943e5a6f8be",
+    "training/quantize_model.py": "a2e3c5c9cd8c3f8a80359f7b46ef154342485621f10d75662dff725d2a4644e9"
+  }
+}

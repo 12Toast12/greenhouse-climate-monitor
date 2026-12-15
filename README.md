@@ -57,6 +57,25 @@ For an additional Linux host check, with g++ installed, run:
 
 This compiles the model header and compares its scores and decisions with Python on validation cases plus a sensor-range grid. It writes [results/firmware_host_check.json](results/firmware_host_check.json). This is a C++ host check, separate from an ESP32 build or runtime measurement.
 
+## Generate the quantized model
+
+Run the weight-only INT8 converter and its C++ host check:
+
+```bash
+.venv/bin/python training/quantize_model.py
+.venv/bin/python training/check_quantized_firmware.py
+```
+
+These commands produce a separate quantized model/header and validation reports.
+Biases and activations remain float32, and the decision threshold is retained.
+The recorded run reduces numeric model constants from 792 to 300 bytes (62.12%).
+Validation balanced accuracy is 87.0435% for float and 87.1785% for INT8 weights;
+this small difference is provisional. The quantized C++ and Python implementations
+agree on all decisions across 10,893 validation/grid inputs. See
+[the quantization procedure](docs/QUANTIZATION.md) for score changes, exact storage
+scope and results. The final test block stays reserved. Device timing and total
+firmware memory remain to be measured.
+
 ## Run the sensor prototype
 
 The [Wokwi project](https://wokwi.com/projects/483187894007835649) was used for the manual checks below. To reproduce this repository version, use the firmware files and setup steps below.
@@ -66,20 +85,46 @@ To recreate it from the repository files:
 1. Open a [new ESP32 Arduino project in Wokwi](https://wokwi.com/projects/new/esp32).
 2. Replace sketch.ino with [firmware/sketch.ino](firmware/sketch.ino).
 3. Replace diagram.json with [firmware/diagram.json](firmware/diagram.json).
-4. Click the small downward arrow immediately to the right of Library Manager in the file-tab row. Choose Upload file(s) at the bottom of that menu and add [firmware/model.h](firmware/model.h). Wokwi rejects uploads with an existing filename; replace the contents of existing files in the editor instead.
+4. Open the file menu in the file-tab row and add [firmware/model.h](firmware/model.h) and [firmware/model_int8.h](firmware/model_int8.h). Use New file and paste the contents, or Upload file(s) if available. Wokwi rejects uploads with an existing filename; replace the contents of existing files in the editor instead.
 5. In Library Manager, add DHT sensor library for ESPx. In the generated libraries.txt, use the contents of [firmware/libraries.txt](firmware/libraries.txt) to select version 1.19.
-6. Start the simulation. The Serial Monitor uses 115200 baud. Check for model_self_test,passed, power_mode,timer_light_sleep and repeated CSV rows.
+6. Start the simulation. The Serial Monitor uses 115200 baud. Check for model_format,int8_weights_float32_activations, model_self_test,passed, model_numeric_parameter_bytes,268, power_mode,timer_light_sleep and repeated CSV rows.
 7. Click the DHT22 and change its temperature and humidity. Use the manual checks below.
 
-All four firmware files belong together in the root of the Wokwi project. When updating an earlier version, replace sketch.ino and diagram.json together: both must select GPIO21. The model header and pinned library must also be present.
+All five firmware files belong together in the root of the Wokwi project. When updating an earlier version, replace sketch.ino and diagram.json together: both must select GPIO21. Both model headers and the pinned library must also be present. The sketch defaults to USE_INT8_WEIGHTS 1; set it to 0 and restart to run the original float model. The same sensor, sleep and error-handling code is used for both selections.
 
 The DHT22 is connected to 3V3, GND and GPIO21. Reading starts are separated by at least 2000 ms, matching the library's minimum sensor interval. The short active wait after waking adds a few milliseconds. Failed readings produce empty values with sensor_error and unavailable, with no inference. The status ok confirms a successful sensor reading. The model score and climate_status are separate fields.
 
 The original 24 degrees Celsius and 65 percent humidity remain simulator test settings. This model flags that combination as unusual; the settings were never a certified healthy reference. Scores at or above 0.5 produce unusual; smaller scores produce reference_like. These names refer to the synthetic training task.
 
+## Wokwi checks of INT8 weights
+
+The selectable sketch and generated INT8-weight header were compiled and checked
+on the simulated ESP32 on 2026-12-15 with timer light sleep enabled:
+
+| DHT22 input | Observed score | climate_status |
+| --- | ---: | --- |
+| 24 degrees Celsius, 65 percent RH | 0.848768 | unusual |
+| 20 degrees Celsius, 80 percent RH | 0.107085 | reference_like |
+| 35 degrees Celsius, 80 percent RH | 1.000000 | unusual |
+| 20 degrees Celsius, 98 percent RH | 0.999997 | unusual |
+
+Startup self-tests passed. Disconnecting the data wire produced TIMEOUT errors,
+empty measurements and scores, and unavailable status. Restoring the wire and
+restarting restored valid output. Setting USE_INT8_WEIGHTS to 0 also compiled and
+ran the original float version, reporting 772 parameter bytes and score 0.857210
+at 24/65. The saved project defaults to INT8 weights and reports 268 parameter
+bytes. These parameter counts exclude the scaler, threshold and weight scales;
+the complete numeric-constant counts are 792 and 300 bytes as described above.
+
+The five saved firmware files were compared with the local files after reopening
+the project. See [the captured checks](results/wokwi_quantized_checks.json) for
+settings and serial excerpts. These are pipeline checks, separate from the final
+classifier test and device resource/timing measurements.
+
 ## Manual checks of the float model
 
-Expected examples, computed from the trained model:
+Select USE_INT8_WEIGHTS 0 for these original-model results. Expected examples,
+computed from the trained model:
 
 | DHT22 input | Approximate score | Expected climate_status |
 | --- | ---: | --- |

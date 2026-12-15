@@ -1,0 +1,82 @@
+{
+  "evaluation_split": "validation",
+  "test_evaluated": false,
+  "optimization": {
+    "method": "symmetric per-layer weight-only post-training quantization",
+    "integer_range": [
+      -127,
+      127
+    ],
+    "zero_point": 0,
+    "rounding": "nearest, ties to even",
+    "bias_format": "float32",
+    "activation_format": "float32",
+    "threshold_policy": "unchanged from float model"
+  },
+  "threshold": 0.5,
+  "numeric_storage": {
+    "weight_count": 168,
+    "bias_count": 25,
+    "float32_parameter_bytes": 772,
+    "int8_weight_float32_bias_bytes": 268,
+    "shared_scaler_threshold_bytes": 20,
+    "weight_scale_bytes": 12,
+    "float32_model_constant_bytes": 792,
+    "quantized_model_constant_bytes": 300,
+    "constant_storage_reduction_fraction": 0.6212121212121212,
+    "scope": "Numeric model arrays/scales only; excludes self-test fixtures (36 bytes in both headers), code, padding, stack and heap. Not total MCU memory."
+  },
+  "float_model_metrics": {
+    "rows": 10368,
+    "accuracy": 0.8720100308641975,
+    "balanced_accuracy": 0.870434670781893,
+    "reference_false_alarm_rate": 0.13271604938271606,
+    "synthetic_recall": 0.873585390946502,
+    "recall_by_case": {
+      "heat": 0.9170524691358025,
+      "dry": 0.7947530864197531,
+      "humid": 0.9089506172839507
+    },
+    "confusion": {
+      "tn": 2248,
+      "fp": 344,
+      "fn": 983,
+      "tp": 6793
+    }
+  },
+  "quantized_model_metrics": {
+    "rows": 10368,
+    "accuracy": 0.8732638888888888,
+    "balanced_accuracy": 0.8717849794238683,
+    "reference_false_alarm_rate": 0.13117283950617284,
+    "synthetic_recall": 0.8747427983539094,
+    "recall_by_case": {
+      "heat": 0.9170524691358025,
+      "dry": 0.7974537037037037,
+      "humid": 0.9097222222222222
+    },
+    "confusion": {
+      "tn": 2252,
+      "fp": 340,
+      "fn": 974,
+      "tp": 6802
+    }
+  },
+  "score_change": {
+    "max_absolute": 0.1258295178413391,
+    "mean_absolute": 0.005807436536997557,
+    "decision_disagreements": 59
+  },
+  "provenance": {
+    "source_float_sha256": "42b669acd13a6fe629b633d8d43bd4a4686b237016eba7d561d155c202768332",
+    "quantization_script_sha256": "a2e3c5c9cd8c3f8a80359f7b46ef154342485621f10d75662dff725d2a4644e9",
+    "reference_sha256": "84c04082a98d04193861ca75460c912a94c24e96b7598579576b6a8ebbd7ebf9",
+    "config_sha256": "b50f7ca2b6185a989373a326b14e6e0a126c19bcc76bb06347c65a7548f57455",
+    "numpy_version": "2.5.5",
+    "quantized_model_sha256": "c4136db8cce700c0eeed3768d9fa85f3776402823db34afc7dca9d9097e1d8e4",
+    "quantized_header_sha256": "1994237e5759ee1087e415ec1d2ff1c2ec34233c2e4994b565bb6c029e9cd04a"
+  },
+  "inference_latency_measured": false,
+  "total_ram_measured": false,
+  "note": "Weight-only INT8 storage. Floating-point inference remains; no speedup is assumed. The final test is still reserved."
+}

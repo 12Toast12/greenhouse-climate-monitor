@@ -1,0 +1,372 @@
+{
+  "date": "2026-12-15",
+  "environment": "Wokwi ESP32 DevKitC V4 and DHT22; DHT sensor library for ESPx@1.19",
+  "project_url": "https://wokwi.com/projects/483187894007835649",
+  "execution": "Interactive simulator checks with AI assistance",
+  "settings": {
+    "dht_pin": 21,
+    "minimum_sample_interval_ms": 2000,
+    "use_light_sleep": true,
+    "initial_wait_ms": 2000,
+    "after_wake_input_mode": "INPUT_PULLUP",
+    "after_wake_active_wait_us": 5000,
+    "default_use_int8_weights": 1,
+    "default_sensor_attributes": [
+      24,
+      65
+    ]
+  },
+  "cases": {
+    "original_input": {
+      "input": [
+        24,
+        65
+      ],
+      "model_format": "int8_weights_float32_activations",
+      "model_self_test": "passed",
+      "numeric_parameter_bytes": 268,
+      "power_mode": "timer_light_sleep",
+      "rows": 12,
+      "valid_rows": 12,
+      "sensor_error_rows": 0,
+      "timeout_detail_lines": 0,
+      "sleep_error_lines": 0,
+      "score": 0.848768,
+      "expected_status": "unusual",
+      "score_reference": "Initial observed INT8 output; consistency check, not an independent Python fixture",
+      "all_captured_rows_match": true,
+      "interval_ms": {
+        "min": 2005,
+        "max": 2007
+      },
+      "serial_rows": [
+        "2516,24.0,65.0,ok,0.848768,unusual",
+        "4523,24.0,65.0,ok,0.848768,unusual",
+        "6529,24.0,65.0,ok,0.848768,unusual",
+        "8536,24.0,65.0,ok,0.848768,unusual",
+        "10543,24.0,65.0,ok,0.848768,unusual",
+        "12550,24.0,65.0,ok,0.848768,unusual",
+        "14555,24.0,65.0,ok,0.848768,unusual",
+        "16562,24.0,65.0,ok,0.848768,unusual",
+        "18569,24.0,65.0,ok,0.848768,unusual",
+        "20575,24.0,65.0,ok,0.848768,unusual",
+        "22581,24.0,65.0,ok,0.848768,unusual",
+        "24588,24.0,65.0,ok,0.848768,unusual"
+      ]
+    },
+    "reference_like": {
+      "input": [
+        20,
+        80
+      ],
+      "model_format": "int8_weights_float32_activations",
+      "model_self_test": "passed",
+      "numeric_parameter_bytes": 268,
+      "power_mode": "timer_light_sleep",
+      "rows": 3,
+      "valid_rows": 3,
+      "sensor_error_rows": 0,
+      "timeout_detail_lines": 0,
+      "sleep_error_lines": 0,
+      "score": 0.107085,
+      "expected_status": "reference_like",
+      "score_reference": "Generated INT8 header fixture rounded to six decimals",
+      "all_captured_rows_match": true,
+      "interval_ms": {
+        "min": 2006,
+        "max": 2007
+      },
+      "serial_rows": [
+        "2516,20.0,80.0,ok,0.107085,reference_like",
+        "4523,20.0,80.0,ok,0.107085,reference_like",
+        "6529,20.0,80.0,ok,0.107085,reference_like"
+      ]
+    },
+    "heat": {
+      "input": [
+        35,
+        80
+      ],
+      "model_format": "int8_weights_float32_activations",
+      "model_self_test": "passed",
+      "numeric_parameter_bytes": 268,
+      "power_mode": "timer_light_sleep",
+      "rows": 14,
+      "valid_rows": 14,
+      "sensor_error_rows": 0,
+      "timeout_detail_lines": 0,
+      "sleep_error_lines": 0,
+      "score": 1,
+      "expected_status": "unusual",
+      "score_reference": "Generated INT8 header fixture",
+      "all_captured_rows_match": true,
+      "interval_ms": {
+        "min": 2006,
+        "max": 2007
+      },
+      "serial_rows": [
+        "2516,35.0,80.0,ok,1.000000,unusual",
+        "4522,35.0,80.0,ok,1.000000,unusual",
+        "6529,35.0,80.0,ok,1.000000,unusual",
+        "8535,35.0,80.0,ok,1.000000,unusual",
+        "10541,35.0,80.0,ok,1.000000,unusual",
+        "12547,35.0,80.0,ok,1.000000,unusual",
+        "14553,35.0,80.0,ok,1.000000,unusual",
+        "16560,35.0,80.0,ok,1.000000,unusual",
+        "18567,35.0,80.0,ok,1.000000,unusual",
+        "20574,35.0,80.0,ok,1.000000,unusual",
+        "22580,35.0,80.0,ok,1.000000,unusual",
+        "24586,35.0,80.0,ok,1.000000,unusual",
+        "26592,35.0,80.0,ok,1.000000,unusual",
+        "28599,35.0,80.0,ok,1.000000,unusual"
+      ]
+    },
+    "humid": {
+      "input": [
+        20,
+        98
+      ],
+      "model_format": "int8_weights_float32_activations",
+      "model_self_test": "passed",
+      "numeric_parameter_bytes": 268,
+      "power_mode": "timer_light_sleep",
+      "rows": 18,
+      "valid_rows": 18,
+      "sensor_error_rows": 0,
+      "timeout_detail_lines": 0,
+      "sleep_error_lines": 0,
+      "score": 0.999997,
+      "expected_status": "unusual",
+      "score_reference": "Generated INT8 header fixture rounded to six decimals",
+      "all_captured_rows_match": true,
+      "interval_ms": {
+        "min": 2004,
+        "max": 2007
+      },
+      "serial_rows": [
+        "2516,20.0,98.0,ok,0.999997,unusual",
+        "4522,20.0,98.0,ok,0.999997,unusual",
+        "6529,20.0,98.0,ok,0.999997,unusual",
+        "8536,20.0,98.0,ok,0.999997,unusual",
+        "10543,20.0,98.0,ok,0.999997,unusual",
+        "12548,20.0,98.0,ok,0.999997,unusual",
+        "14554,20.0,98.0,ok,0.999997,unusual",
+        "16560,20.0,98.0,ok,0.999997,unusual",
+        "18566,20.0,98.0,ok,0.999997,unusual",
+        "20572,20.0,98.0,ok,0.999997,unusual",
+        "22578,20.0,98.0,ok,0.999997,unusual",
+        "24584,20.0,98.0,ok,0.999997,unusual",
+        "26590,20.0,98.0,ok,0.999997,unusual",
+        "28594,20.0,98.0,ok,0.999997,unusual",
+        "30600,20.0,98.0,ok,0.999997,unusual",
+        "32606,20.0,98.0,ok,0.999997,unusual",
+        "34612,20.0,98.0,ok,0.999997,unusual",
+        "36619,20.0,98.0,ok,0.999997,unusual"
+      ]
+    },
+    "data_wire_disconnected": {
+      "input": null,
+      "model_format": "int8_weights_float32_activations",
+      "model_self_test": "passed",
+      "numeric_parameter_bytes": 268,
+      "power_mode": "timer_light_sleep",
+      "rows": 14,
+      "valid_rows": 0,
+      "sensor_error_rows": 14,
+      "timeout_detail_lines": 14,
+      "sleep_error_lines": 0,
+      "score": null,
+      "expected_status": "unavailable",
+      "score_reference": "No score allowed for failed sensor reads",
+      "all_captured_rows_match": true,
+      "interval_ms": {
+        "min": 2005,
+        "max": 2007
+      },
+      "serial_rows": [
+        "2516,,,sensor_error,,unavailable",
+        "4523,,,sensor_error,,unavailable",
+        "6528,,,sensor_error,,unavailable",
+        "8534,,,sensor_error,,unavailable",
+        "10541,,,sensor_error,,unavailable",
+        "12548,,,sensor_error,,unavailable",
+        "14555,,,sensor_error,,unavailable",
+        "16562,,,sensor_error,,unavailable",
+        "18568,,,sensor_error,,unavailable",
+        "20574,,,sensor_error,,unavailable",
+        "22581,,,sensor_error,,unavailable",
+        "24588,,,sensor_error,,unavailable",
+        "26595,,,sensor_error,,unavailable",
+        "28602,,,sensor_error,,unavailable"
+      ]
+    },
+    "restart_recovery": {
+      "input": [
+        24,
+        65
+      ],
+      "model_format": "int8_weights_float32_activations",
+      "model_self_test": "passed",
+      "numeric_parameter_bytes": 268,
+      "power_mode": "timer_light_sleep",
+      "rows": 18,
+      "valid_rows": 18,
+      "sensor_error_rows": 0,
+      "timeout_detail_lines": 0,
+      "sleep_error_lines": 0,
+      "score": 0.848768,
+      "expected_status": "unusual",
+      "score_reference": "Matches initial observed INT8 output after restoring the wire and restarting",
+      "all_captured_rows_match": true,
+      "interval_ms": {
+        "min": 2005,
+        "max": 2007
+      },
+      "serial_rows": [
+        "2516,24.0,65.0,ok,0.848768,unusual",
+        "4522,24.0,65.0,ok,0.848768,unusual",
+        "6529,24.0,65.0,ok,0.848768,unusual",
+        "8536,24.0,65.0,ok,0.848768,unusual",
+        "10542,24.0,65.0,ok,0.848768,unusual",
+        "12548,24.0,65.0,ok,0.848768,unusual",
+        "14554,24.0,65.0,ok,0.848768,unusual",
+        "16560,24.0,65.0,ok,0.848768,unusual",
+        "18566,24.0,65.0,ok,0.848768,unusual",
+        "20572,24.0,65.0,ok,0.848768,unusual",
+        "22579,24.0,65.0,ok,0.848768,unusual",
+        "24586,24.0,65.0,ok,0.848768,unusual",
+        "26591,24.0,65.0,ok,0.848768,unusual",
+        "28598,24.0,65.0,ok,0.848768,unusual",
+        "30604,24.0,65.0,ok,0.848768,unusual",
+        "32610,24.0,65.0,ok,0.848768,unusual",
+        "34616,24.0,65.0,ok,0.848768,unusual",
+        "36623,24.0,65.0,ok,0.848768,unusual"
+      ]
+    },
+    "float_selection": {
+      "input": [
+        24,
+        65
+      ],
+      "model_format": "float32",
+      "model_self_test": "passed",
+      "numeric_parameter_bytes": 772,
+      "power_mode": "timer_light_sleep",
+      "rows": 5,
+      "valid_rows": 5,
+      "sensor_error_rows": 0,
+      "timeout_detail_lines": 0,
+      "sleep_error_lines": 0,
+      "score": 0.85721,
+      "expected_status": "unusual",
+      "score_reference": "Original float-model result from earlier verified runs",
+      "all_captured_rows_match": true,
+      "interval_ms": {
+        "min": 2006,
+        "max": 2007
+      },
+      "serial_rows": [
+        "2515,24.0,65.0,ok,0.857210,unusual",
+        "4522,24.0,65.0,ok,0.857210,unusual",
+        "6528,24.0,65.0,ok,0.857210,unusual",
+        "8534,24.0,65.0,ok,0.857210,unusual",
+        "10541,24.0,65.0,ok,0.857210,unusual"
+      ]
+    },
+    "saved_reload": {
+      "input": [
+        24,
+        65
+      ],
+      "model_format": "int8_weights_float32_activations",
+      "model_self_test": "passed",
+      "numeric_parameter_bytes": 268,
+      "power_mode": "timer_light_sleep",
+      "rows": 21,
+      "valid_rows": 21,
+      "sensor_error_rows": 0,
+      "timeout_detail_lines": 0,
+      "sleep_error_lines": 0,
+      "score": 0.848768,
+      "expected_status": "unusual",
+      "score_reference": "Matches initial observed INT8 output after freshly opening the saved project",
+      "all_captured_rows_match": true,
+      "interval_ms": {
+        "min": 2006,
+        "max": 2007
+      },
+      "serial_rows": [
+        "2516,24.0,65.0,ok,0.848768,unusual",
+        "4522,24.0,65.0,ok,0.848768,unusual",
+        "6529,24.0,65.0,ok,0.848768,unusual",
+        "8536,24.0,65.0,ok,0.848768,unusual",
+        "10542,24.0,65.0,ok,0.848768,unusual",
+        "12549,24.0,65.0,ok,0.848768,unusual",
+        "14555,24.0,65.0,ok,0.848768,unusual",
+        "16561,24.0,65.0,ok,0.848768,unusual",
+        "18568,24.0,65.0,ok,0.848768,unusual",
+        "20575,24.0,65.0,ok,0.848768,unusual",
+        "22582,24.0,65.0,ok,0.848768,unusual",
+        "24589,24.0,65.0,ok,0.848768,unusual",
+        "26595,24.0,65.0,ok,0.848768,unusual",
+        "28602,24.0,65.0,ok,0.848768,unusual",
+        "30609,24.0,65.0,ok,0.848768,unusual",
+        "32616,24.0,65.0,ok,0.848768,unusual",
+        "34623,24.0,65.0,ok,0.848768,unusual",
+        "36630,24.0,65.0,ok,0.848768,unusual",
+        "38636,24.0,65.0,ok,0.848768,unusual",
+        "40643,24.0,65.0,ok,0.848768,unusual",
+        "42650,24.0,65.0,ok,0.848768,unusual"
+      ]
+    }
+  },
+  "saved_source_comparison": {
+    "method": "Reopened saved project; selected all editor text, copied through the browser clipboard and compared with each local file",
+    "files": [
+      {
+        "file": "sketch.ino",
+        "exact_match": true
+      },
+      {
+        "file": "diagram.json",
+        "exact_match": true,
+        "characters": 631
+      },
+      {
+        "file": "libraries.txt",
+        "exact_match": true,
+        "characters": 33
+      },
+      {
+        "file": "model.h",
+        "exact_match": true,
+        "characters": 5141
+      },
+      {
+        "file": "model_int8.h",
+        "exact_match": true,
+        "characters": 3978
+      }
+    ],
+    "all_five_exact_matches": true
+  },
+  "local_source_sha256": {
+    "firmware/sketch.ino": "9a5fe4045eb13824d33a61ba3d6eff66161c9be1619241b41ec5d0b3354b563c",
+    "firmware/diagram.json": "f5d768b08f61ca6aaecbcbeee637d53d0737f168d1f354b7f7294328073c6448",
+    "firmware/libraries.txt": "876dba70711520defa1c136fd204aeca0379823e262bad3b4c82a422ffe49631",
+    "firmware/model.h": "7db93f8e65a7db5a4ae438ee94d29717c92180b636be4cfeabce57d547cac068",
+    "firmware/model_int8.h": "1994237e5759ee1087e415ec1d2ff1c2ec34233c2e4994b565bb6c029e9cd04a",
+    "models/model_float.json": "42b669acd13a6fe629b633d8d43bd4a4686b237016eba7d561d155c202768332",
+    "models/model_int8.json": "c4136db8cce700c0eeed3768d9fa85f3776402823db34afc7dca9d9097e1d8e4"
+  },
+  "counts": {
+    "int8_valid_rows": 86,
+    "expected_sensor_error_rows": 14,
+    "float_selector_valid_rows": 5
+  },
+  "scope": "Selected consecutive serial excerpts for each scenario. Counts are pipeline observations, not independent classifier examples. Recovery was tested after reconnecting and restarting, not during the same execution. Sensor intervals are not inference timings.",
+  "inference_latency_measured": false,
+  "total_ram_measured": false,
+  "physical_energy_measured": false,
+  "final_test_evaluated": false
+}

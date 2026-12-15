@@ -95,8 +95,22 @@ without model inference; valid readings resume after reconnecting and restarting
 Captured starts are 2004–2007 ms apart, including the saved-version check on
 2026-12-15. Settings, row counts and scope are in
 [wokwi_checks.json](../results/wokwi_checks.json). Reconnecting within the same
-execution was not tested. One quantized version is still to be added. Both
-models will use identical final test inputs and a documented measurement procedure.
+execution was not tested.
+
+The symmetric per-layer INT8 weight conversion and Linux C++ check completed on
+2026-12-15. Biases/activations remain float32 and the original threshold is retained.
+Numeric model constants decrease from 792 to 300 bytes, excluding self-test data,
+code and runtime memory. Validation balanced accuracy changes from 87.0435% to
+87.1785%; the versions disagree on 59 decisions, so scores are not identical.
+The quantized Python/C++ implementations agree on all 10,893 validation/grid
+decisions, with maximum score difference 0.00000149008. See
+[the quantization procedure](QUANTIZATION.md) for all metric and storage details.
+Both models will use identical final test inputs and a documented measurement
+procedure.
+The quantized version also passes the simulated ESP32 startup, climate-input,
+disconnected-data and restart-recovery checks with light sleep enabled. The
+shared sketch's float selection was checked separately. Captures are recorded in
+[wokwi_quantized_checks.json](../results/wokwi_quantized_checks.json).
 The test block and seed 44 remain reserved until those versions and evaluation
 choices are frozen. No device inference time or energy result is claimed yet.
 
