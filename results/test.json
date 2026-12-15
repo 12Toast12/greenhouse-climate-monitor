@@ -1,0 +1,100 @@
+{
+  "evaluation_split": "test",
+  "test_evaluated": true,
+  "reference_rows": 2880,
+  "rows": 11520,
+  "seed": 44,
+  "first_timestamp": "2020-05-20T00:00",
+  "last_timestamp": "2020-05-29T23:55",
+  "case_counts": {
+    "reference": 2880,
+    "heat": 2880,
+    "dry": 2880,
+    "humid": 2880
+  },
+  "model_threshold": 0.5,
+  "fitting_performed": false,
+  "threshold_selection_performed": false,
+  "baseline": {
+    "tail_quantile": 0.02,
+    "low": [
+      18.100000381469727,
+      45.13800048828125
+    ],
+    "high": [
+      28.100000381469727,
+      92.5999984741211
+    ],
+    "metrics": {
+      "rows": 11520,
+      "accuracy": 0.7234375,
+      "balanced_accuracy": 0.7275462962962963,
+      "reference_false_alarm_rate": 0.2642361111111111,
+      "synthetic_recall": 0.7193287037037037,
+      "recall_by_case": {
+        "heat": 0.8878472222222222,
+        "dry": 0.44722222222222224,
+        "humid": 0.8229166666666666
+      },
+      "confusion": {
+        "tn": 2119,
+        "fp": 761,
+        "fn": 2425,
+        "tp": 6215
+      }
+    }
+  },
+  "float_model_metrics": {
+    "rows": 11520,
+    "accuracy": 0.8464409722222223,
+    "balanced_accuracy": 0.805613425925926,
+    "reference_false_alarm_rate": 0.2760416666666667,
+    "synthetic_recall": 0.8872685185185185,
+    "recall_by_case": {
+      "heat": 0.9420138888888889,
+      "dry": 0.8527777777777777,
+      "humid": 0.8670138888888889
+    },
+    "confusion": {
+      "tn": 2085,
+      "fp": 795,
+      "fn": 974,
+      "tp": 7666
+    }
+  },
+  "quantized_model_metrics": {
+    "rows": 11520,
+    "accuracy": 0.8463541666666666,
+    "balanced_accuracy": 0.8050925925925927,
+    "reference_false_alarm_rate": 0.27743055555555557,
+    "synthetic_recall": 0.8876157407407408,
+    "recall_by_case": {
+      "heat": 0.9420138888888889,
+      "dry": 0.8524305555555556,
+      "humid": 0.8684027777777777
+    },
+    "confusion": {
+      "tn": 2081,
+      "fp": 799,
+      "fn": 971,
+      "tp": 7669
+    }
+  },
+  "score_change": {
+    "max_absolute": 0.11916118860244751,
+    "mean_absolute": 0.005267624743282795,
+    "decision_disagreements": 65
+  },
+  "sha256": {
+    "data/reference_climate.csv": "84c04082a98d04193861ca75460c912a94c24e96b7598579576b6a8ebbd7ebf9",
+    "models/model_float.json": "42b669acd13a6fe629b633d8d43bd4a4686b237016eba7d561d155c202768332",
+    "models/model_int8.json": "c4136db8cce700c0eeed3768d9fa85f3776402823db34afc7dca9d9097e1d8e4",
+    "training/model_config.json": "b50f7ca2b6185a989373a326b14e6e0a126c19bcc76bb06347c65a7548f57455",
+    "training/train_model.py": "7c95258d1da85c2fc99f1cc7a75cb2255895a409c3921a4852a23a0f7a821eed",
+    "training/quantize_model.py": "a2e3c5c9cd8c3f8a80359f7b46ef154342485621f10d75662dff725d2a4644e9",
+    "results/validation.json": "81eb07df0c4d2d4ec28bcaeb0788fc1e4e9fd7261dd8523e2f1a63d232c6f035",
+    "training/evaluate_test.py": "e8ffbf1edda0874898a2e862a54682f08462ced46487d528053e8aa77c0b96a6"
+  },
+  "numpy_version": "2.5.5",
+  "scope": "Fixed Python evaluation of exported models. Unchanged reference versus synthetic modifications, not measured plant health. Adjacent records are correlated. Device timing and C++ port checks are separate results."
+}

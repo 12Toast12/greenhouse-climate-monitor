@@ -12,7 +12,7 @@ A simulation-based prototype for detecting unusual temperature and relative humi
 
 ## Current status
 
-Desktop model training and validation are reproducible. The model firmware runs on the simulated ESP32 with timer light sleep between readings. Three input cases produce the expected scores and statuses; a disconnected data wire produces sensor_error, and valid readings resume after reconnecting and restarting. The tested configuration uses GPIO21, restores the input pull-up after waking and waits actively for 5000 microseconds before the next sensor transaction. Captured reading intervals are 2004–2007 ms. Quantization, resource measurements and the final held-out comparison remain open.
+Desktop model training, validation and the final held-out comparison are complete. The model firmware runs on the simulated ESP32 with timer light sleep between readings. Three input cases produce the expected scores and statuses; a disconnected data wire produces sensor_error, and valid readings resume after reconnecting and restarting. The tested configuration uses GPIO21, restores the input pull-up after waking and waits actively for 5000 microseconds before the next sensor transaction. Captured reading intervals are 2004–2007 ms. Quantization and simulated resource measurements are complete. The report and demonstration video remain to be prepared.
 
 The research data source and chronological split are documented in [the data plan](docs/DATA_PLAN.md). [The model plan](docs/MODEL_PLAN.md) defines the synthetic cases and label meaning. These labels do not establish plant health or safe growing conditions.
 
@@ -45,9 +45,9 @@ The script uses the prepared CSV already in this repository. It creates:
 
 Labels are unchanged reference (0) and deliberately modified reference (1). The changes represent heat, lower humidity and higher humidity. The network has 193 learned parameters. Its sigmoid output is a synthetic-change score, not a calibrated probability of plant damage.
 
-Training uses only the training block; threshold selection uses validation. The test block is not evaluated by this script. It remains reserved for comparing the final original and quantized models on identical cases. Validation results were used for selection and are therefore provisional. CPU training results can vary slightly across numerical-library platforms.
+Training uses only the training block; threshold selection uses validation. The test block is not evaluated by this script; the separate final comparison below uses it for the fixed baseline and both models on identical cases. Validation results were used for selection. CPU training results can vary slightly across numerical-library platforms.
 
-The exported float32 model is checked against scikit-learn predictions before files are written. Reported numeric parameter bytes exclude firmware, intermediate arrays and runtime memory. No ESP32 inference time, total memory or energy use has been measured yet.
+The exported float32 model is checked against scikit-learn predictions before files are written. Reported numeric parameter bytes exclude firmware, intermediate arrays and runtime memory. Simulated timing and instrumented image/heap observations are recorded in [MEASUREMENTS.md](docs/MEASUREMENTS.md); physical timing and energy were not measured.
 
 For an additional Linux host check, with g++ installed, run:
 
@@ -73,8 +73,33 @@ Validation balanced accuracy is 87.0435% for float and 87.1785% for INT8 weights
 this small difference is provisional. The quantized C++ and Python implementations
 agree on all decisions across 10,893 validation/grid inputs. See
 [the quantization procedure](docs/QUANTIZATION.md) for score changes, exact storage
-scope and results. The final test block stays reserved. Device timing and total
-firmware memory remain to be measured.
+scope and results. The final test is reported below. The separate
+[simulator measurements](docs/MEASUREMENTS.md) record the storage/latency trade-off.
+
+## Final test
+
+After model selection, evaluate the existing baseline and both exported models
+on the reserved test days using seed 44:
+
+```bash
+.venv/bin/python training/evaluate_test.py
+```
+
+The recorded run on 2026-12-15 evaluated 2,880 reference pairs and their three
+synthetic modifications: 11,520 cases. It wrote [results/test.json](results/test.json)
+without fitting models or selecting new thresholds.
+
+| Test metric | Threshold baseline | Float32 | INT8 weights |
+| --- | ---: | ---: | ---: |
+| Balanced accuracy | 72.75% | 80.56% | 80.51% |
+| Reference false-alarm rate | 26.42% | 27.60% | 27.74% |
+| Synthetic-change recall | 71.93% | 88.73% | 88.76% |
+
+INT8 and float differ on 65 decisions out of 11,520. Quantization retains nearly
+the same quality. The INT8 reference false-alarm rate rises from 13.12% on
+validation to 27.74% on test, limiting practical usefulness. These are synthetic
+change labels, not plant-health labels; adjacent records are correlated. No
+retuning was performed after the test.
 
 ## Run the sensor prototype
 
@@ -85,12 +110,12 @@ To recreate it from the repository files:
 1. Open a [new ESP32 Arduino project in Wokwi](https://wokwi.com/projects/new/esp32).
 2. Replace sketch.ino with [firmware/sketch.ino](firmware/sketch.ino).
 3. Replace diagram.json with [firmware/diagram.json](firmware/diagram.json).
-4. Open the file menu in the file-tab row and add [firmware/model.h](firmware/model.h) and [firmware/model_int8.h](firmware/model_int8.h). Use New file and paste the contents, or Upload file(s) if available. Wokwi rejects uploads with an existing filename; replace the contents of existing files in the editor instead.
+4. Open the file menu in the file-tab row and add [firmware/model.h](firmware/model.h), [firmware/model_int8.h](firmware/model_int8.h) and [firmware/benchmark.h](firmware/benchmark.h). Use New file and paste the contents, or Upload file(s) if available. Wokwi rejects uploads with an existing filename; replace the contents of existing files in the editor instead.
 5. In Library Manager, add DHT sensor library for ESPx. In the generated libraries.txt, use the contents of [firmware/libraries.txt](firmware/libraries.txt) to select version 1.19.
 6. Start the simulation. The Serial Monitor uses 115200 baud. Check for model_format,int8_weights_float32_activations, model_self_test,passed, model_numeric_parameter_bytes,268, power_mode,timer_light_sleep and repeated CSV rows.
 7. Click the DHT22 and change its temperature and humidity. Use the manual checks below.
 
-All five firmware files belong together in the root of the Wokwi project. When updating an earlier version, replace sketch.ino and diagram.json together: both must select GPIO21. Both model headers and the pinned library must also be present. The sketch defaults to USE_INT8_WEIGHTS 1; set it to 0 and restart to run the original float model. The same sensor, sleep and error-handling code is used for both selections.
+All six firmware files belong together in the root of the Wokwi project. When updating an earlier version, replace sketch.ino and diagram.json together: both must select GPIO21. Both model headers, benchmark.h and the pinned library must also be present. The sketch defaults to USE_INT8_WEIGHTS 1; set it to 0 and restart to run the original float model. The same sensor, sleep and error-handling code is used for both selections. RUN_MODEL_BENCHMARK normally stays 0; set it to 1 to reproduce the startup measurements before normal sensing resumes.
 
 The DHT22 is connected to 3V3, GND and GPIO21. Reading starts are separated by at least 2000 ms, matching the library's minimum sensor interval. The short active wait after waking adds a few milliseconds. Failed readings produce empty values with sensor_error and unavailable, with no inference. The status ok confirms a successful sensor reading. The model score and climate_status are separate fields.
 

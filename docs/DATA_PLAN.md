@@ -83,9 +83,9 @@ The threshold reference, original model and quantized model will use identical t
 cases. Anomaly labels must not simply be copied from the comparison rule. We will
 report false alarms and missed injected cases, including overlap or ambiguous cases,
 and record accuracy, inference time and model memory before and after quantization.
-The current script evaluates validation only. The test block stays reserved for
-the final original-versus-optimized comparison. See [the model plan](MODEL_PLAN.md)
-for scaling, calibration and export details.
+The training script evaluates validation only. The separate final evaluation ran
+on 2026-12-15 with unchanged models and thresholds; see [test results](../results/test.json).
+See [the model plan](MODEL_PLAN.md) for scaling, calibration and export details.
 
 ## Relationship to the simulator
 

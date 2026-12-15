@@ -105,14 +105,27 @@ code and runtime memory. Validation balanced accuracy changes from 87.0435% to
 The quantized Python/C++ implementations agree on all 10,893 validation/grid
 decisions, with maximum score difference 0.00000149008. See
 [the quantization procedure](QUANTIZATION.md) for all metric and storage details.
-Both models will use identical final test inputs and a documented measurement
+Both models use identical final test inputs and a documented measurement
 procedure.
 The quantized version also passes the simulated ESP32 startup, climate-input,
 disconnected-data and restart-recovery checks with light sleep enabled. The
 shared sketch's float selection was checked separately. Captures are recorded in
 [wokwi_quantized_checks.json](../results/wokwi_quantized_checks.json).
-The test block and seed 44 remain reserved until those versions and evaluation
-choices are frozen. No device inference time or energy result is claimed yet.
+The test block and seed 44 were kept separate until those versions and evaluation
+choices were frozen. Simulated timing and image/heap observations are recorded
+in [MEASUREMENTS.md](MEASUREMENTS.md); physical timing and energy are not measured.
+
+## Final test procedure
+
+training/evaluate_test.py uses the existing models, scaler, threshold 0.5 and
+validation-selected baseline bounds. It generates the same four cases from the
+reserved 2,880 reference pairs using seed 44, then reports all three methods on
+the same 11,520 inputs. It does not fit, calibrate or change the selected methods.
+The 2026-12-15 run wrote hashes and metrics to [results/test.json](../results/test.json).
+Balanced accuracy is 72.75% for the baseline, 80.56% for float and 80.51% for INT8
+weights. The INT8 reference false-alarm rate is 27.74%, higher than validation's
+13.12%. The result is retained without tuning on these test cases; see the
+[README comparison](../README.md#final-test).
 
 ## Reproducibility
 

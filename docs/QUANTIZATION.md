@@ -26,9 +26,9 @@ because activations remain float32.
 The converter evaluates the original and quantized versions on the same
 10,368 validation examples, generated with the existing validation seed 43. It
 reports balanced accuracy, false alarms, recall by synthetic case and score
-changes. Validation is still provisional: the chronological test block and seed
-44 remain reserved for the final comparison after the models and procedure are
-frozen.
+changes. Validation was used before the final comparison. The separate seed-44
+test ran on 2026-12-15 after freezing the models and procedure; see
+[the final comparison](../README.md#final-test).
 
 ## Storage accounting
 

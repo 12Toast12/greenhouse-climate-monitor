@@ -43,19 +43,20 @@ checks. Its Wokwi startup self-test passes. The 24/65, 20/80 and 35/80 input cas
 match their expected model scores and statuses with timer light sleep enabled.
 The disconnected-data error path and recovery after restoring the connection and
 restarting also pass. See [the recorded checks](../results/wokwi_checks.json).
-Validation is used for calibration; the final test block has not been evaluated.
+Validation was used for calibration. The final test is now recorded in
+[results/test.json](../results/test.json), using unchanged models and thresholds.
 
 The quantized version has also passed the Wokwi climate-input, sensor-failure and
 restart-recovery checks. The original float model remains selectable in the same
 sketch. See [quantized checks](../results/wokwi_quantized_checks.json). Numeric
 model constants decrease from 792 to 300 bytes; validation balanced accuracy is
 87.0435% versus 87.1785%. This is a provisional quality comparison and a model-data
-size count, rather than a full ESP32 memory or timing result.
+size count, rather than a full ESP32 memory or timing result. Final test balanced
+accuracy is 80.56% versus 80.51%; simulated timing and image/heap observations are
+recorded in [MEASUREMENTS.md](MEASUREMENTS.md).
 
 ## Open decisions
 
-- Measure predictive quality, inference time and memory with the same procedure for both versions.
-- Freeze the comparison procedure before evaluating the held-out test block.
 - Check the sampling interval and warning behaviour with local data before any home deployment.
 
 ## Intended deployment
