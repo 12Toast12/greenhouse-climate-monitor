@@ -12,6 +12,11 @@ namespace climate_model = greenhouse_int8;
 namespace climate_model = greenhouse;
 #endif
 
+#define RUN_MODEL_BENCHMARK 0
+#if RUN_MODEL_BENCHMARK
+#include "benchmark.h"
+#endif
+
 constexpr uint8_t DHT_PIN = 21;
 constexpr unsigned long SAMPLE_INTERVAL_MS = 2000;
 constexpr bool USE_LIGHT_SLEEP = true;
@@ -56,6 +61,9 @@ void setup() {
   Serial.printf("# model_self_test,%s\n", modelReady ? "passed" : "failed");
   Serial.printf("# model_numeric_parameter_bytes,%u\n", climate_model::PARAMETER_BYTES);
   Serial.printf("# power_mode,%s\n", USE_LIGHT_SLEEP ? "timer_light_sleep" : "scheduler_delay_diagnostic");
+#if RUN_MODEL_BENCHMARK
+  if (modelReady) model_benchmark::run();
+#endif
   Serial.println("time_ms,temperature_c,relative_humidity_pct,sensor_status,change_score,climate_status");
   delay(SAMPLE_INTERVAL_MS);  // First reading before entering light sleep.
 }

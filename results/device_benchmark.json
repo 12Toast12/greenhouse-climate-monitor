@@ -1,0 +1,301 @@
+{
+  "date": "2026-12-15",
+  "project_url": "https://wokwi.com/projects/483187894007835649",
+  "source_baseline_commit": "3070fa11c847eb83b72fe1c93d3d4d673143eaf9",
+  "execution": "AI-assisted interactive Wokwi builds and measurements; no agent project CLI builds or Git mutations",
+  "procedure": {
+    "separate_compiled_variants": true,
+    "simulator_instruction_limit_mhz": 8,
+    "timer": "esp_timer_get_time",
+    "warmup_calls_per_variant": 40,
+    "batches_per_variant": 9,
+    "calls_per_batch": 100,
+    "inputs": [
+      [
+        20,
+        80
+      ],
+      [
+        24,
+        65
+      ],
+      [
+        35,
+        80
+      ],
+      [
+        20,
+        98
+      ]
+    ],
+    "input_source": "Fixed demonstration inputs, not classifier test data",
+    "inputs_volatile": true,
+    "checksum_consumed": true,
+    "timed_scope": "Forward pass plus loop, input selection, checksum addition and wrapper call; excludes sensor reads, Serial output, delays and light sleep",
+    "timing_summary": "Median and range of nine batch means; these are not single-call latency percentiles"
+  },
+  "float32": {
+    "model_format": "float32",
+    "model_self_test": "passed",
+    "compiler": "14.2.0",
+    "sdk": "v5.5.5",
+    "optimize_size": true,
+    "configured_cpu_mhz": 240,
+    "simulated_cpu_limit_mhz": 8,
+    "warmup_calls": 40,
+    "model_constant_bytes": 792,
+    "declared_activation_array_bytes": 104,
+    "application_image_bytes": 285680,
+    "heap": {
+      "total_bytes": 375772,
+      "free_before_bytes": 329616,
+      "free_after_bytes": 329340,
+      "minimum_free_since_boot_bytes": 297544
+    },
+    "batches": [
+      {
+        "batch": 0,
+        "calls": 100,
+        "elapsed_us": 14455,
+        "us_per_call": 144.55,
+        "checksum": 73.856003
+      },
+      {
+        "batch": 1,
+        "calls": 100,
+        "elapsed_us": 14455,
+        "us_per_call": 144.55,
+        "checksum": 73.856003
+      },
+      {
+        "batch": 2,
+        "calls": 100,
+        "elapsed_us": 14455,
+        "us_per_call": 144.55,
+        "checksum": 73.856003
+      },
+      {
+        "batch": 3,
+        "calls": 100,
+        "elapsed_us": 14455,
+        "us_per_call": 144.55,
+        "checksum": 73.856003
+      },
+      {
+        "batch": 4,
+        "calls": 100,
+        "elapsed_us": 14455,
+        "us_per_call": 144.55,
+        "checksum": 73.856003
+      },
+      {
+        "batch": 5,
+        "calls": 100,
+        "elapsed_us": 14455,
+        "us_per_call": 144.55,
+        "checksum": 73.856003
+      },
+      {
+        "batch": 6,
+        "calls": 100,
+        "elapsed_us": 14455,
+        "us_per_call": 144.55,
+        "checksum": 73.856003
+      },
+      {
+        "batch": 7,
+        "calls": 100,
+        "elapsed_us": 14455,
+        "us_per_call": 144.55,
+        "checksum": 73.856003
+      },
+      {
+        "batch": 8,
+        "calls": 100,
+        "elapsed_us": 14455,
+        "us_per_call": 144.55,
+        "checksum": 73.856003
+      }
+    ],
+    "summary": {
+      "calls": 900,
+      "median_us_per_call": 144.55,
+      "min_us_per_call": 144.55,
+      "max_us_per_call": 144.55,
+      "mean_us_per_call": 144.55
+    },
+    "instrumented_sketch_sha256": "c3bcea903a9574cc94c1eb9707316b9547305c6316f0c4e53c5234a23a2a2b50"
+  },
+  "int8_weights": {
+    "model_format": "int8_weights_float32_activations",
+    "model_self_test": "passed",
+    "compiler": "14.2.0",
+    "sdk": "v5.5.5",
+    "optimize_size": true,
+    "configured_cpu_mhz": 240,
+    "simulated_cpu_limit_mhz": 8,
+    "warmup_calls": 40,
+    "model_constant_bytes": 300,
+    "declared_activation_array_bytes": 104,
+    "application_image_bytes": 285264,
+    "heap": {
+      "total_bytes": 375772,
+      "free_before_bytes": 329616,
+      "free_after_bytes": 329340,
+      "minimum_free_since_boot_bytes": 297544
+    },
+    "batches": [
+      {
+        "batch": 0,
+        "calls": 100,
+        "elapsed_us": 19205,
+        "us_per_call": 192.05,
+        "checksum": 73.896271
+      },
+      {
+        "batch": 1,
+        "calls": 100,
+        "elapsed_us": 19205,
+        "us_per_call": 192.05,
+        "checksum": 73.896271
+      },
+      {
+        "batch": 2,
+        "calls": 100,
+        "elapsed_us": 19205,
+        "us_per_call": 192.05,
+        "checksum": 73.896271
+      },
+      {
+        "batch": 3,
+        "calls": 100,
+        "elapsed_us": 19205,
+        "us_per_call": 192.05,
+        "checksum": 73.896271
+      },
+      {
+        "batch": 4,
+        "calls": 100,
+        "elapsed_us": 19205,
+        "us_per_call": 192.05,
+        "checksum": 73.896271
+      },
+      {
+        "batch": 5,
+        "calls": 100,
+        "elapsed_us": 19205,
+        "us_per_call": 192.05,
+        "checksum": 73.896271
+      },
+      {
+        "batch": 6,
+        "calls": 100,
+        "elapsed_us": 19205,
+        "us_per_call": 192.05,
+        "checksum": 73.896271
+      },
+      {
+        "batch": 7,
+        "calls": 100,
+        "elapsed_us": 19205,
+        "us_per_call": 192.05,
+        "checksum": 73.896271
+      },
+      {
+        "batch": 8,
+        "calls": 100,
+        "elapsed_us": 19205,
+        "us_per_call": 192.05,
+        "checksum": 73.896271
+      }
+    ],
+    "summary": {
+      "calls": 900,
+      "median_us_per_call": 192.05,
+      "min_us_per_call": 192.05,
+      "max_us_per_call": 192.05,
+      "mean_us_per_call": 192.05
+    },
+    "instrumented_sketch_sha256": "99fd893da0870884e353aadbe70e2489892cdcf037d011ed80e290e16b452b7e"
+  },
+  "comparison": {
+    "latency_change_fraction": 0.3286060186786579,
+    "model_constant_bytes_saved": 492,
+    "application_image_bytes_saved": 416,
+    "heap_observations_identical": true
+  },
+  "memory_scope": {
+    "model_constants": "Weights, biases, input scaler, threshold and weight scales; self-test fixtures excluded",
+    "activation_arrays": "Source-level declared forward-pass arrays, not total stack",
+    "application_image": "ESP.getSketchSize for the instrumented build, including framework and benchmark; not the uninstrumented production build",
+    "heap": "Managed heap and runtime snapshots of the instrumented application. Minimum is since boot, not isolated inference peak. No total RAM saving inferred."
+  },
+  "normal_mode_restored": {
+    "use_int8_weights": 1,
+    "run_model_benchmark": 0,
+    "model_self_test": "passed",
+    "power_mode": "timer_light_sleep",
+    "sensor_rows": [
+      "2516,24.0,65.0,ok,0.848768,unusual",
+      "4522,24.0,65.0,ok,0.848768,unusual",
+      "6529,24.0,65.0,ok,0.848768,unusual"
+    ],
+    "interval_ms": {
+      "min": 2006,
+      "max": 2007
+    },
+    "saved_source_comparison": {
+      "method": "Reloaded saved project, selected all text in each editor, copied through browser clipboard and compared to local file",
+      "files": [
+        {
+          "file": "sketch.ino",
+          "exact_match": true
+        },
+        {
+          "file": "diagram.json",
+          "exact_match": true
+        },
+        {
+          "file": "libraries.txt",
+          "exact_match": true
+        },
+        {
+          "file": "model.h",
+          "exact_match": true
+        },
+        {
+          "file": "model_int8.h",
+          "exact_match": true
+        },
+        {
+          "file": "benchmark.h",
+          "exact_match": true
+        }
+      ],
+      "all_six_exact_matches": true
+    },
+    "final_simulation_state": "stopped"
+  },
+  "source_sha256": {
+    "firmware/sketch.ino": "60f85674bfe154f24854c49722feaecc1b8f0dea9607e35946d24784e729eea1",
+    "firmware/diagram.json": "54f2bde08321eb006adc6e79bf2ac9c0c6a1bca23a00b9260f3b8e1df3414a93",
+    "firmware/libraries.txt": "876dba70711520defa1c136fd204aeca0379823e262bad3b4c82a422ffe49631",
+    "firmware/model.h": "7db93f8e65a7db5a4ae438ee94d29717c92180b636be4cfeabce57d547cac068",
+    "firmware/model_int8.h": "1994237e5759ee1087e415ec1d2ff1c2ec34233c2e4994b565bb6c029e9cd04a",
+    "firmware/benchmark.h": "e0654d396a49779d89fcbaaeb9d035235679522b2e893c0a28e4dd19f6751b35",
+    "models/model_float.json": "42b669acd13a6fe629b633d8d43bd4a4686b237016eba7d561d155c202768332",
+    "models/model_int8.json": "c4136db8cce700c0eeed3768d9fa85f3776402823db34afc7dca9d9097e1d8e4"
+  },
+  "raw_serial_logs": {
+    "float32": "results/device_benchmark_float.txt",
+    "int8_weights": "results/device_benchmark_int8.txt"
+  },
+  "limitations": [
+    "Simulated 8MHz instruction limit; API-reported240MHz is not the instruction limit. Browser wall time is not measured.",
+    "Physical hardware timing, energy and total/inference-peak RAM were not measured.",
+    "Nine identical batch timings reflect these simulator runs; they do not establish physical-device variability.",
+    "Model weights and final classifier test/seed44 remain unchanged and reserved."
+  ],
+  "final_test_evaluated": false,
+  "physical_hardware_measured": false
+}
